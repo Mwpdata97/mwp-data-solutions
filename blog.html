@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights — MWP DATA SOLUTIONS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'San Francisco', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scanLine {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { border-color: rgba(0, 212, 255, 0.2); }
+            50% { border-color: rgba(0, 212, 255, 0.5); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Blog cards */
+        .blog-card-image {
+            transition: transform 0.5s ease;
+        }
+
+        .blog-card:hover .blog-card-image {
+            transform: scale(1.05);
+        }
+
+        /* Scanning line on card image hover */
+        .card-image-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image-wrap::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.9), transparent);
+            z-index: 3;
+            top: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .blog-card:hover .card-image-wrap::before {
+            opacity: 1;
+            animation: scanLine 2s linear infinite;
+        }
+
+        .blog-card {
+            border: 1px solid transparent;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                0 24px 60px rgba(0, 102, 255, 0.12),
+                0 0 30px rgba(0, 212, 255, 0.06);
+            border-color: rgba(0, 212, 255, 0.2);
+        }
+
+        /* Featured post */
+        .featured-card {
+            transition: box-shadow 0.3s ease;
+        }
+
+        .featured-card:hover {
+            box-shadow: 0 30px 80px rgba(0, 102, 255, 0.18), 0 0 50px rgba(0, 212, 255, 0.08);
+        }
+
+        .featured-card .card-image-wrap::before {
+            height: 3px;
+        }
+
+        /* Hero header */
+        .blog-hero-overlay {
+            background: linear-gradient(
+                135deg,
+                rgba(0, 0, 0, 0.85) 0%,
+                rgba(0, 20, 60, 0.65) 50%,
+                rgba(0, 100, 200, 0.35) 100%
+            );
+        }
+
+        /* Tech grid */
+        .tech-grid-bg {
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Category filter pills */
+        .filter-pill {
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .filter-pill.active,
+        .filter-pill:hover {
+            background: #111827;
+            color: white;
+            border-color: #111827;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-xl z-50 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="text-2xl font-bold tracking-tight">MWP DATA SOLUTIONS</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#services" class="text-gray-600 hover:text-gray-900 transition font-medium">Services</a>
+                    <a href="blog.html" class="text-gray-900 font-semibold border-b-2 border-gray-900 pb-0.5">Insights</a>
+                    <a href="index.html#contact" class="text-gray-600 hover:text-gray-900 transition font-medium">Contact</a>
+                </div>
+                <button class="md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Hero Header -->
+    <section class="relative pt-20 h-80 flex items-center overflow-hidden bg-gray-900">
+        <div class="absolute inset-0 tech-grid-bg"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 70% 80% at 30% 50%, rgba(0,100,255,0.12) 0%, transparent 70%);"></div>
+        <div class="relative z-10 w-full px-6 lg:px-8 fade-in-up">
+            <div class="max-w-7xl mx-auto">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-5 border border-cyan-500/25">
+                    Knowledge Hub
+                </span>
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">
+                    Insights &amp; Updates
+                </h1>
+                <p class="text-xl text-gray-400 max-w-xl">
+                    Expert perspectives on AI, networking infrastructure, fibre, ethernet, and WiFi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="py-20 px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap gap-3 mb-14">
+                <button class="filter-pill active px-5 py-2 rounded-full border border-gray-300 text-sm font-semibold text-gray-700">All Posts</button>
+                <button class="filter-pill px-5 py-2 rounded-full border border-gray-300 text-sm font-semibold text-gray-700">AI &amp; Networking</button>
+                <button class="filter-pill px-5 py-2 rounded-full border border-gray-300 text-sm font-semibold text-gray-700">Fibre Tips</button>
+                <button class="filter-pill px-5 py-2 rounded-full border border-gray-300 text-sm font-semibold text-gray-700">WiFi Insights</button>
+                <button class="filter-pill px-5 py-2 rounded-full border border-gray-300 text-sm font-semibold text-gray-700">Security</button>
+                <button class="filter-pill px-5 py-2 rounded-full border border-gray-300 text-sm font-semibold text-gray-700">LAN Tips</button>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- FEATURED POST — Replace content here each month for the lead  -->
+            <!-- ============================================================ -->
+            <div class="featured-card blog-card bg-white rounded-3xl overflow-hidden shadow-lg mb-14 group">
+                <div class="md:grid md:grid-cols-2">
+                    <div class="card-image-wrap h-72 md:h-auto">
+                        <img src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?q=80&w=1200"
+                             alt="Fibre optic cables — AI-ready network infrastructure"
+                             class="blog-card-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-10 flex flex-col justify-center">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 text-xs font-bold rounded-full uppercase tracking-wide">
+                                Fibre Tips
+                            </span>
+                            <span class="text-xs text-gray-400 font-medium">February 2025 &nbsp;·&nbsp; 5 min read</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4 group-hover:text-blue-600 transition leading-tight">
+                            5 Benefits of Fibre Optic Networks for Modern Businesses
+                        </h2>
+                        <p class="text-gray-600 leading-relaxed mb-8 text-lg">
+                            Discover why fibre optic infrastructure is essential for future-proofing your business network in an AI-driven world.
+                        </p>
+                        <a href="blog-post-premium.html" class="inline-flex items-center text-gray-900 font-semibold hover:text-blue-600 transition text-lg">
+                            Read Article
+                            <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- POST GRID — Add a new card here each month                    -->
+            <!-- Copy one <article> block, update title/date/tag/link/image   -->
+            <!-- ============================================================ -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Post 1 -->
+                <article class="blog-card bg-white rounded-3xl overflow-hidden shadow-md group">
+                    <div class="card-image-wrap h-56">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800"
+                             alt="Optimising WiFi in large office spaces"
+                             class="blog-card-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="inline-block px-3 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-full uppercase tracking-wide">WiFi Insights</span>
+                            <span class="text-xs text-gray-400">Feb 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-green-600 transition leading-snug">
+                            Optimising WiFi Coverage in Large Office Spaces
+                        </h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed text-sm">
+                            Proven strategies for achieving seamless wireless connectivity across your entire workspace.
+                        </p>
+                        <a href="blog-post-premium.html" class="inline-flex items-center text-gray-900 font-semibold hover:text-green-600 transition text-sm">
+                            Read More <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="blog-card bg-white rounded-3xl overflow-hidden shadow-md group">
+                    <div class="card-image-wrap h-56">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800"
+                             alt="Network security best practices"
+                             class="blog-card-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="inline-block px-3 py-1 bg-purple-50 text-purple-600 text-xs font-bold rounded-full uppercase tracking-wide">Security</span>
+                            <span class="text-xs text-gray-400">Feb 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-purple-600 transition leading-snug">
+                            Network Security Best Practices for 2025
+                        </h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed text-sm">
+                            Essential security measures every business should implement to protect their network infrastructure.
+                        </p>
+                        <a href="blog-post-premium.html" class="inline-flex items-center text-gray-900 font-semibold hover:text-purple-600 transition text-sm">
+                            Read More <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="blog-card bg-white rounded-3xl overflow-hidden shadow-md group">
+                    <div class="card-image-wrap h-56">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800"
+                             alt="Scalable LAN infrastructure"
+                             class="blog-card-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="inline-block px-3 py-1 bg-orange-50 text-orange-600 text-xs font-bold rounded-full uppercase tracking-wide">LAN Tips</span>
+                            <span class="text-xs text-gray-400">Feb 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-orange-600 transition leading-snug">
+                            Designing Scalable LAN Infrastructure
+                        </h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed text-sm">
+                            How to build a LAN that grows with your business without expensive overhauls.
+                        </p>
+                        <a href="blog-post-premium.html" class="inline-flex items-center text-gray-900 font-semibold hover:text-orange-600 transition text-sm">
+                            Read More <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- =====================================================
+                     TEMPLATE — Duplicate this block for each new monthly post.
+                     Update: href, img src, category tag + colour, date,
+                             h3 title, and p description.
+                     ===================================================== -->
+                <!--
+                <article class="blog-card bg-white rounded-3xl overflow-hidden shadow-md group">
+                    <div class="card-image-wrap h-56">
+                        <img src="UNSPLASH_URL_HERE?q=80&w=800"
+                             alt="POST IMAGE ALT TEXT"
+                             class="blog-card-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="inline-block px-3 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded-full uppercase tracking-wide">CATEGORY</span>
+                            <span class="text-xs text-gray-400">MMM YYYY</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition leading-snug">
+                            POST TITLE HERE
+                        </h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed text-sm">
+                            Short description of the post — 1-2 sentences.
+                        </p>
+                        <a href="blog-post-MONTH-YEAR.html" class="inline-flex items-center text-gray-900 font-semibold hover:text-blue-600 transition text-sm">
+                            Read More <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+                        </a>
+                    </div>
+                </article>
+                -->
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Newsletter CTA -->
+    <section class="py-24 px-6 lg:px-8 bg-gray-900 relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid-bg"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 70% at 50% 50%, rgba(0,100,255,0.08) 0%, transparent 70%);"></div>
+        <div class="relative z-10 max-w-2xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-white mb-4">Stay in the Loop</h2>
+            <p class="text-gray-400 text-lg mb-10">
+                New posts every month on AI, fibre, ethernet, and WiFi infrastructure.
+            </p>
+            <a href="index.html#contact" class="inline-block bg-white text-gray-900 px-10 py-5 rounded-full text-lg font-semibold hover:bg-gray-100 transition shadow-2xl transform hover:scale-105">
+                Get in Touch
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-16 px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">MWP DATA SOLUTIONS</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Professional network infrastructure services for modern businesses. Building the backbone of tomorrow's digital infrastructure.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-lg">Services</h4>
+                    <ul class="space-y-3 text-gray-600">
+                        <li><a href="index.html#services" class="hover:text-gray-900 transition">Fibre Installation</a></li>
+                        <li><a href="index.html#services" class="hover:text-gray-900 transition">WiFi Solutions</a></li>
+                        <li><a href="index.html#services" class="hover:text-gray-900 transition">CCTV Systems</a></li>
+                        <li><a href="index.html#services" class="hover:text-gray-900 transition">Network Hardware</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-lg">Contact</h4>
+                    <ul class="space-y-3 text-gray-600">
+                        <li>info@mwpdata.com</li>
+                        <li>(555) 123-4567</li>
+                        <li>123 Network Ave<br>Tech City, TC 12345</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-100 text-center text-gray-600">
+                <p>&copy; 2025 MWP DATA SOLUTIONS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Simple category filter (visual only — no JS framework needed)
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

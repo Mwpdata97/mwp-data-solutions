@@ -518,13 +518,12 @@
             <p class="text-2xl text-gray-300 mb-16 font-light">
                 Get a custom quote tailored to your business infrastructure needs.
             </p>
-            <form action="https://formsubmit.co/info@mwpdatasolutions.com" method="POST" class="max-w-md mx-auto space-y-6">
-                <!-- FormSubmit configuration -->
-                <input type="hidden" name="_subject" value="New Enquiry — MWP DATA SOLUTIONS Website">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
+            <form action="https://api.web3forms.com/submit" method="POST" class="max-w-md mx-auto space-y-6">
+                <!-- Web3Forms configuration -->
+                <input type="hidden" name="access_key" value="13206982-d4f8-41c2-8b18-ce50f94615cc">
+                <input type="hidden" name="subject" value="New Enquiry — MWP DATA SOLUTIONS Website">
                 <!-- Honeypot spam protection -->
-                <input type="text" name="_honey" style="display:none">
+                <input type="checkbox" name="botcheck" style="display:none">
 
                 <input type="text" name="name" placeholder="Your Name" required class="w-full px-8 py-5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/40 backdrop-blur-sm">
                 <input type="email" name="email" placeholder="Email Address" required class="w-full px-8 py-5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/40 backdrop-blur-sm">
